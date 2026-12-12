@@ -158,3 +158,15 @@ section{padding-block:76px}
 .formule.seconde{border-left:1px solid var(--li,rgba(0,0,0,.12));padding-left:18px}
 .formule.seconde .montant b{font-size:46px}
 @media (max-width:620px){.formules{grid-template-columns:1fr}.formule.seconde{border-left:0;padding-left:0}}
+
+/* (12/12/2026) les modèles gratuits */
+.texte .chapo{font-size:18px;color:#2d3240;margin:6px 0 22px}
+.modeles{display:grid;gap:12px;margin:26px 0 10px}
+.modele{display:block;padding:18px 20px;border:1px solid var(--li);border-left:4px solid var(--jau);border-radius:10px;background:#fff;text-decoration:none;color:inherit}
+.modele:hover{border-color:var(--jau)}
+.modele b{display:block;font-size:18px;color:var(--encre,#171b26)}
+.modele span{display:block;font-size:14px;color:var(--tx2);margin-top:4px}
+.essai-modele{margin:40px 0 0;padding:24px;border-radius:12px;background:#1a1e2a;color:#c8cdda}
+.essai-modele b{display:block;color:#fff;font-size:19px;margin-bottom:6px}
+.essai-modele p{color:#c8cdda;margin:0 0 16px}
+.essai-modele small{display:block;margin-top:10px;color:#8f96a7}

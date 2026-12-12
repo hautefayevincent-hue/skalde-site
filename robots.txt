@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://skalde-btp.fr/sitemap.xml
