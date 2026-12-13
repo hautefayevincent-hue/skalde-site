@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutoriels Skalde · réservés aux abonnés</title>
+<meta name="description" content="Les tutoriels vidéo de Skalde, réservés aux entreprises abonnées.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="tete mince"><div class="bloc barre"><a class="marque" href="../"><i></i><b>Skalde</b></a><nav><a href="../#fonctions">Fonctions</a><a href="../exemples/">Exemples</a><a href="./">Tutoriels</a><a href="../#tarifs">Tarif</a></nav></div></header>
+<main class="bloc texte tutos">
+<span class="lib" style="color:var(--ac)">Réservé aux abonnés</span>
+<h1>Les tutoriels de Skalde</h1>
+<p class="chapo">Une fonction, une vidéo de quelques minutes. Entrez votre clé de licence pour y accéder.</p>
+
+<form id="cle-form" class="cle-form" onsubmit="return ouvrir(event)">
+  <label>Votre clé de licence<input type="text" name="cle" required autocomplete="off" spellcheck="false" placeholder="SK-…"></label>
+  <button class="b jaune" type="submit">Voir les tutoriels</button>
+  <p class="mention" id="cle-msg" role="status">La clé est dans le courriel reçu à l'abonnement, et dans Skalde : Réglages, Votre licence.</p>
+</form>
+
+<div id="videos" hidden></div>
+
+<div class="essai-modele" id="pas-abonne">
+  <b>Pas encore abonné ?</b>
+  <p>Les tutoriels sont compris dans l'abonnement. Pendant l'essai, chaque écran de Skalde a son bouton Tutoriel qui montre la marche à suivre.</p>
+  <a class="b jaune" href="../#acces">Essayer Skalde gratuitement 3 mois</a>
+</div>
+</main>
+<footer class="pied"><div class="bloc"><div>Skalde · Vincent Hautefaye, entrepreneur individuel · <a href="mailto:contact@skalde-btp.fr">contact@skalde-btp.fr</a></div><div><a href="../mentions-legales.html">Mentions légales</a><a href="../conditions.html">Conditions générales</a><a href="../confidentialite.html">Confidentialité</a></div></div></footer>
+<script>
+const SERVEUR = "https://script.google.com/macros/s/AKfycbyrjjfwYu2mcxin3OI4NP4fmnLaKY72OyzBwwebnAvOV9Kjnyn4YI56bifjm2CLsfbs/exec";
+const RAISONS = {
+  cle: "Cette clé n'a pas la bonne forme. Copiez-la depuis le courriel reçu à l'abonnement.",
+  inconnue: "Cette clé n'est pas reconnue. Vérifiez-la, ou écrivez à contact@skalde-btp.fr.",
+  essai: "Les tutoriels sont réservés aux licences. Pendant l'essai, utilisez le bouton Tutoriel de chaque écran de Skalde.",
+  inactive: "Cette licence n'est plus active. Pour la reprendre, écrivez à contact@skalde-btp.fr."
+};
+function garder(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+function relire(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function txt(t) { const d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+
+async function charger(cle, auto) {
+  const m = document.getElementById("cle-msg");
+  m.textContent = "Vérification de la clé…";
+  let r;
+  try {
+    const rep = await fetch(SERVEUR + "?d=tutos&cle=" + encodeURIComponent(cle));
+    r = await rep.json();
+  } catch (e) {
+    m.textContent = "La vérification n'a pas abouti. Réessayez dans un instant.";
+    return;
+  }
+  if (!r || !r.ok) {
+    garder("skalde_cle", "");
+    m.textContent = auto ? "" : (RAISONS[r && r.raison] || RAISONS.inconnue);
+    return;
+  }
+  garder("skalde_cle", cle);
+  document.getElementById("cle-form").hidden = true;
+  document.getElementById("pas-abonne").hidden = true;
+  afficher(r);
+}
+
+function afficher(r) {
+  const z = document.getElementById("videos");
+  const v = r.videos || [];
+  let h = '<p class="bonjour">' + (r.titulaire ? "Licence de " + txt(r.titulaire) + ". " : "") +
+          '<a href="#" onclick="sortir();return false">Changer de clé</a></p>';
+  if (!v.length) {
+    h += '<p>Les premières vidéos arrivent très bientôt.</p>';
+  } else {
+    let rub = null;
+    for (const x of v) {
+      if (x.rubrique !== rub) { rub = x.rubrique; if (rub) h += "<h2>" + txt(rub) + "</h2>"; }
+      h += '<article class="video"><button class="vignette" type="button" data-v="' + txt(x.video) + '" aria-label="Lire ' + txt(x.titre) + '">' +
+           '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(x.video) + '/hqdefault.jpg"><span>▶</span></button>' +
+           '<div><b>' + txt(x.titre) + '</b>' + (x.duree ? ' <i>' + txt(x.duree) + '</i>' : '') +
+           (x.description ? '<p>' + txt(x.description) + '</p>' : '') + '</div></article>';
+    }
+  }
+  z.innerHTML = h;
+  z.hidden = false;
+  z.querySelectorAll(".vignette").forEach(b => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.v) + "?autoplay=1&rel=0";
+    f.title = b.getAttribute("aria-label");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  }));
+}
+
+function sortir() {
+  garder("skalde_cle", "");
+  document.getElementById("videos").hidden = true;
+  document.getElementById("cle-form").hidden = false;
+  document.getElementById("pas-abonne").hidden = false;
+  document.getElementById("cle-msg").textContent = "";
+}
+
+function ouvrir(e) {
+  e.preventDefault();
+  const cle = e.target.cle.value.replace(/\s+/g, "").toUpperCase();
+  if (cle) charger(cle, false);
+  return false;
+}
+
+const deja = relire("skalde_cle");
+if (deja) charger(deja, true);
+</script>
+</body>
+</html>
