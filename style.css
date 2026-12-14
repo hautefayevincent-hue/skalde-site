@@ -40,8 +40,7 @@ h1,h2,h3{font-family:var(--f-titre);line-height:1.12;text-wrap:balance;margin:0}
   background-size:24px 24px}
 .barre{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
 .marque{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.marque i{width:28px;height:28px;background:var(--jau);clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%);position:relative}
-.marque i::after{content:"";position:absolute;left:7px;top:7px;width:8px;height:8px;border:2.5px solid var(--rail);border-radius:2px}
+.marque i{width:34px;height:34px;background:url(logo-sceau.svg) center/contain no-repeat;border-radius:50%;position:relative}
 .marque b{font-family:var(--f-titre);font-stretch:118%;font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
 .barre nav{display:flex;gap:22px;flex-wrap:wrap}
 .barre nav a{color:var(--rtx);text-decoration:none;font-size:14.5px}
