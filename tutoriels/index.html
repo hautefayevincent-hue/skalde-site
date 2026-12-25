@@ -14,7 +14,7 @@
 <main class="bloc texte tutos">
 <span class="lib" style="color:var(--ac)">Réservé aux abonnés</span>
 <h1>Les tutoriels de Skalde</h1>
-<p class="chapo">Une fonction, une vidéo de quelques minutes. Entrez votre clé de licence pour y accéder.</p>
+<p class="chapo">Chaque fonction est présentée dans une vidéo de quelques minutes. Saisissez votre clé de licence pour y accéder.</p>
 
 <form id="cle-form" class="cle-form" onsubmit="return ouvrir(event)">
   <label>Votre clé de licence<input type="text" name="cle" required autocomplete="off" spellcheck="false" placeholder="SK-…"></label>
@@ -25,12 +25,12 @@
 <div id="videos" hidden></div>
 
 <div class="essai-modele" id="pas-abonne">
-  <b>Pas encore abonné ?</b>
-  <p>Les tutoriels sont compris dans l'abonnement. Pendant l'essai, chaque écran de Skalde a son bouton Tutoriel qui montre la marche à suivre.</p>
+  <b>Pendant l'essai</b>
+  <p>Les tutoriels sont compris dans l'abonnement. Pendant l'essai, chaque écran de Skalde dispose d'un bouton Tutoriel qui présente la marche à suivre.</p>
   <a class="b jaune" href="../#acces">Essayer Skalde gratuitement 3 mois</a>
 </div>
 </main>
-<footer class="pied"><div class="bloc"><div>Skalde · Vincent Hautefaye, entrepreneur individuel · <a href="mailto:contact@skalde-btp.fr">contact@skalde-btp.fr</a></div><div><a href="../mentions-legales.html">Mentions légales</a><a href="../conditions.html">Conditions générales</a><a href="../confidentialite.html">Confidentialité</a></div></div></footer>
+<footer class="pied"><div class="bloc"><div>Skalde · Vincent Hautefaye, entrepreneur individuel · <a href="mailto:contact@skalde-btp.fr">contact@skalde-btp.fr</a></div><div><a href="../fonctions/">Fonctions</a><a href="../exemples/">Exemples de documents</a><a href="../modeles/">Modèles gratuits</a><a href="../mentions-legales.html">Mentions légales</a><a href="../conditions.html">Conditions générales</a><a href="../confidentialite.html">Confidentialité</a></div></div></footer>
 <script>
 const SERVEUR = "https://script.google.com/macros/s/AKfycbyrjjfwYu2mcxin3OI4NP4fmnLaKY72OyzBwwebnAvOV9Kjnyn4YI56bifjm2CLsfbs/exec";
 const RAISONS = {
@@ -71,7 +71,7 @@ function afficher(r) {
   let h = '<p class="bonjour">' + (r.titulaire ? "Licence de " + txt(r.titulaire) + ". " : "") +
           '<a href="#" onclick="sortir();return false">Changer de clé</a></p>';
   if (!v.length) {
-    h += '<p>Les premières vidéos arrivent très bientôt.</p>';
+    h += '<p>Les vidéos seront mises en ligne prochainement.</p>';
   } else {
     let rub = null;
     for (const x of v) {
